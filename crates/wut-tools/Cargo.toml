@@ -1,0 +1,16 @@
+[package]
+name = "wut-tools"
+description = "Build tools for Wii U homebrew"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+license = "GPL-2.0-or-later"
+
+[dependencies]
+classic-deflate.workspace = true
+crc32fast.workspace = true
+flate2.workspace = true
+png.workspace = true
+
+[lints]
+workspace = true
