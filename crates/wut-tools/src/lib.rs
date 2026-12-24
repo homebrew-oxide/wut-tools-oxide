@@ -8,10 +8,12 @@
 pub mod args;
 pub mod elf;
 pub mod elf2rpl;
+pub mod image;
 pub mod readrpl;
 pub mod rplgen;
 #[cfg(test)]
 mod testing;
+pub mod wuhb;
 
 use std::io::{self, Write};
 
