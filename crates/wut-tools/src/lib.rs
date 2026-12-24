@@ -8,6 +8,7 @@
 pub mod args;
 pub mod elf;
 pub mod elf2rpl;
+pub mod rplgen;
 #[cfg(test)]
 mod testing;
 
