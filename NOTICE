@@ -1,0 +1,7 @@
+wut-tools-oxide is a Rust rewrite of wut-tools.
+
+Upstream: https://github.com/devkitPro/wut-tools
+Based on commit: b22de1a3c0c8950c4ad4b4df170c89c05d3196aa
+License: GPL-2.0-or-later, kept in LICENSE.
+
+This is an altered version and not the original software.
