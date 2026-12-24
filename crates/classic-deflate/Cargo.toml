@@ -1,0 +1,16 @@
+[package]
+name = "classic-deflate"
+description = "Deflate with the same output as zlib 1.2.11"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+license = "Zlib"
+
+[dependencies]
+crc32fast.workspace = true
+
+[dev-dependencies]
+flate2.workspace = true
+
+[lints]
+workspace = true

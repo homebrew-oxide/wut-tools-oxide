@@ -16,5 +16,9 @@ png = "0.18"
 [workspace.lints.rust]
 unsafe_code = "forbid"
 
+# The tests compress megabytes.
+[profile.dev.package.classic-deflate]
+opt-level = 3
+
 [profile.release]
 lto = true
