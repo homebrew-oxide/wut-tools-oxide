@@ -6,6 +6,10 @@
 #![forbid(unsafe_code)]
 
 pub mod args;
+pub mod elf;
+pub mod elf2rpl;
+#[cfg(test)]
+mod testing;
 
 use std::io::{self, Write};
 
