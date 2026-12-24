@@ -21,31 +21,38 @@ The programs have the names and arguments of the originals.
 
 ## Install
 
-You need [rustup](https://rustup.rs/). It reads `rust-toolchain.toml` and installs the nightly toolchain that the project names. No devkitPro package is needed, and the crates are not on crates.io.
+You need [rustup](https://rustup.rs/). It reads `rust-toolchain.toml` and installs the toolchain that the project names.
 
 ```sh
-# Build all programs into target/release
-cargo build --release
+# all programs, into ~/.cargo/bin
+cargo install --locked --git https://github.com/homebrew-oxide/wut-tools-oxide wut-tools
 ```
 
-Add `target/release` to your `PATH` to run the programs by name.
+devkitPro is not needed.
 
 ## Quick start
 
-This packs the `basics` example of [wut-oxide](https://github.com/homebrew-oxide/wut-oxide). Put `wut-oxide` and `wut-tools-oxide` in the same folder, build the tools, and run these commands in `wut-oxide`:
+This packs the `basics` example of [wut-oxide](https://github.com/homebrew-oxide/wut-oxide). Install the tools and `wut-elf`, then run these commands:
 
 ```sh
+# Sets the section types that the console needs, part of wut-oxide
+cargo install --locked --git https://github.com/homebrew-oxide/wut-oxide wut-elf --features cli
+
+# Get the example
+git clone https://github.com/homebrew-oxide/wut-oxide
+cd wut-oxide
+
 # Build the example
 cargo build-ppc -p basics --release
 
 # Set the section types that the console needs
-cargo run -q -p wut-elf --features cli -- target/powerpc-nintendo-eabi/release/basics basics.elf
+wut-elf target/powerpc-nintendo-eabi/release/basics basics.elf
 
 # Convert to the program format of the console
-../wut-tools-oxide/target/release/elf2rpl basics.elf basics.rpx
+elf2rpl basics.elf basics.rpx
 
 # Optional: add a name and pack a bundle
-../wut-tools-oxide/target/release/wuhbtool basics.rpx basics.wuhb --name=Basics
+wuhbtool basics.rpx basics.wuhb --name=Basics
 ```
 
 Open `basics.rpx` or `basics.wuhb` in [Cemu](https://cemu.info/). [Getting started with wut-oxide](https://github.com/homebrew-oxide/wut-oxide/blob/main/docs/getting-started.md#run-in-cemu) says which version of Cemu to use.
